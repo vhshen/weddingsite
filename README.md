@@ -3,9 +3,9 @@
 Static site hosted on GitHub Pages. No build step: edit `index.html` / `style.css` and push to `main`.
 
 ## Editing
-- Names, date, venues, schedule, hotel, FAQ: `index.html` (search for `Name`, `Month DD`, `Venue Name`).
-- Countdown date: the `WEDDING` constant at the bottom of `index.html`.
-- RSVP button: point the `#rsvp` link at your form (Google Forms, Tally, Zola, …).
+- Content: `index.html` (names, date, location, and the "Enter Your Details" form).
+- Password: the `PASSWORD` constant near the bottom of `index.html` (plain text, not real security).
+- Form submissions: set `FORM_ENDPOINT` near the bottom of `index.html` to your form service's URL.
 - Colors/fonts: CSS variables at the top of `style.css`.
 
 Preview locally:
