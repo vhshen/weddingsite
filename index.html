@@ -9,8 +9,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Simple password gate (not real security: the password is visible in this file).
+    try {
+      if (localStorage.getItem('vj-unlocked') === '1') {
+        document.documentElement.classList.add('unlocked');
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
+  <div class="gate">
+    <form class="gate-card" id="gate-form" autocomplete="off">
+      <p class="eyebrow">Welcome</p>
+      <h1 class="gate-title">Viv <span class="amp">&amp;</span> Jake</h1>
+      <label for="gate-input" class="gate-label">Enter the password from your invitation</label>
+      <input id="gate-input" type="password" class="gate-input" autofocus>
+      <button type="submit" class="button">Enter</button>
+      <p class="gate-error" id="gate-error" aria-live="polite"></p>
+    </form>
+  </div>
+
   <header class="nav">
     <a href="#top" class="monogram">N&amp;N</a>
     <nav>
@@ -107,6 +126,21 @@
     <p>Made with love · <a href="#top">Back to top</a></p>
   </footer>
 
+  <script>
+    const PASSWORD = 'vj27';
+    document.getElementById('gate-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('gate-input');
+      if (input.value.trim().toLowerCase() === PASSWORD) {
+        try { localStorage.setItem('vj-unlocked', '1'); } catch (err) {}
+        document.documentElement.classList.add('unlocked');
+        window.scrollTo(0, 0);
+      } else {
+        document.getElementById('gate-error').textContent = 'Sorry, that’s not it. Try again?';
+        input.select();
+      }
+    });
+  </script>
   <script>
     // Set your wedding date/time here (local time).
     const WEDDING = new Date('2027-06-01T16:00:00');
