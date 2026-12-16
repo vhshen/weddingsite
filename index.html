@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Name &amp; Name — Wedding</title>
+  <meta name="description" content="Join us to celebrate our wedding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="monogram">N&amp;N</a>
+    <nav>
+      <a href="#details">Details</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#travel">Travel</a>
+      <a href="#faq">FAQ</a>
+      <a href="#rsvp" class="nav-cta">RSVP</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Together with their families</p>
+      <h1>Name <span class="amp">&amp;</span> Name</h1>
+      <p class="date">Saturday, Month DD, YYYY</p>
+      <p class="place">City, State</p>
+      <p class="countdown" id="countdown" aria-live="polite"></p>
+      <a href="#rsvp" class="button">RSVP</a>
+    </section>
+
+    <section id="details" class="section">
+      <h2>The Details</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Ceremony</h3>
+          <p class="when">4:00 PM</p>
+          <p>Venue Name<br>123 Street Address<br>City, State ZIP</p>
+          <a href="https://maps.google.com/?q=Venue+Name" target="_blank" rel="noopener">Map →</a>
+        </article>
+        <article class="card">
+          <h3>Reception</h3>
+          <p class="when">6:00 PM</p>
+          <p>Venue Name<br>123 Street Address<br>City, State ZIP</p>
+          <a href="https://maps.google.com/?q=Venue+Name" target="_blank" rel="noopener">Map →</a>
+        </article>
+        <article class="card">
+          <h3>Attire</h3>
+          <p class="when">Cocktail</p>
+          <p>Add a note about dress code, weather, or footwear (e.g. the ceremony is on grass).</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="schedule" class="section alt">
+      <h2>Schedule</h2>
+      <ol class="timeline">
+        <li><span class="t">Friday</span><div><h3>Welcome Drinks</h3><p>7:00 PM · Location</p></div></li>
+        <li><span class="t">Saturday</span><div><h3>Ceremony</h3><p>4:00 PM · Location</p></div></li>
+        <li><span class="t"></span><div><h3>Cocktail Hour</h3><p>5:00 PM · Location</p></div></li>
+        <li><span class="t"></span><div><h3>Dinner &amp; Dancing</h3><p>6:00 PM · Location</p></div></li>
+        <li><span class="t">Sunday</span><div><h3>Farewell Brunch</h3><p>10:00 AM · Location</p></div></li>
+      </ol>
+    </section>
+
+    <section id="travel" class="section">
+      <h2>Travel &amp; Stay</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Getting There</h3>
+          <p>Nearest airport: XXX (about NN minutes away). Add notes about parking, shuttles, or rideshare.</p>
+        </article>
+        <article class="card">
+          <h3>Hotel Block</h3>
+          <p>Hotel Name<br>Book by Month DD with code <strong>CODE</strong>.</p>
+          <a href="#" target="_blank" rel="noopener">Book a room →</a>
+        </article>
+        <article class="card">
+          <h3>Things to Do</h3>
+          <p>A few favorite restaurants, coffee shops, and sights near the venue.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="section alt">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <details><summary>Can I bring a plus-one?</summary><p>Your invitation will list everyone included in your party.</p></details>
+        <details><summary>Are kids welcome?</summary><p>Answer here.</p></details>
+        <details><summary>Is the venue accessible?</summary><p>Answer here.</p></details>
+        <details><summary>Do you have a registry?</summary><p>Your presence is the best gift. If you'd like, you can find our registry <a href="#">here</a>.</p></details>
+      </div>
+    </section>
+
+    <section id="rsvp" class="section rsvp">
+      <h2>RSVP</h2>
+      <p>Kindly reply by <strong>Month DD, YYYY</strong>.</p>
+      <!-- Point this at a Google Form, Tally, Zola, etc. -->
+      <a href="#" class="button" target="_blank" rel="noopener">Respond Online</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with love · <a href="#top">Back to top</a></p>
+  </footer>
+
+  <script>
+    // Set your wedding date/time here (local time).
+    const WEDDING = new Date('2027-06-01T16:00:00');
+    const el = document.getElementById('countdown');
+    function tick() {
+      const days = Math.ceil((WEDDING - new Date()) / 86400000);
+      el.textContent = days > 1 ? `${days} days to go`
+        : days === 1 ? 'Tomorrow!'
+        : days === 0 ? 'Today!' : '';
+    }
+    tick();
+  </script>
+</body>
+</html>
