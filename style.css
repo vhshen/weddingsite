@@ -58,6 +58,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 2.4rem; text-align:
 }
 .details-form input:focus { outline: none; border-color: var(--accent); }
 .details-form .button { align-self: center; margin-top: 12px; }
+.details-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form-status { text-align: center; color: var(--accent); min-height: 1.5em; margin: 0; }
 
 /* Password gate */

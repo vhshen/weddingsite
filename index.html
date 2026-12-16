@@ -69,6 +69,8 @@
             <input name="zip" type="text" autocomplete="postal-code" inputmode="numeric" required>
           </label>
         </div>
+        <!-- Spam trap: hidden from people, bots fill it in. -->
+        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="button">Submit</button>
         <p class="form-status" id="form-status" aria-live="polite"></p>
       </form>
@@ -91,8 +93,7 @@
     });
   </script>
   <script>
-    // Where form submissions are sent. Not connected yet: set this to your
-    // form service's endpoint (e.g. a Formspree URL) before going live.
+    // Google Apps Script web app URL (ends in /exec). See apps-script/Code.gs.
     const FORM_ENDPOINT = '';
 
     const form = document.getElementById('details-form');
@@ -109,10 +110,10 @@
       try {
         const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' },
+          body: new URLSearchParams(new FormData(form)),
         });
-        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        if (data.result !== 'success') throw new Error(data.error || 'failed');
         form.reset();
         status.textContent = 'Thank you! We’ve got your details.';
       } catch (err) {

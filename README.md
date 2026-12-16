@@ -5,7 +5,7 @@ Static site hosted on GitHub Pages. No build step: edit `index.html` / `style.cs
 ## Editing
 - Content: `index.html` (names, date, location, and the "Enter Your Details" form).
 - Password: the `PASSWORD` constant near the bottom of `index.html` (plain text, not real security).
-- Form submissions: set `FORM_ENDPOINT` near the bottom of `index.html` to your form service's URL.
+- Form submissions go to a Google Sheet via the Apps Script in `apps-script/Code.gs`. Set `FORM_ENDPOINT` near the bottom of `index.html` to the script's web app URL (ends in `/exec`). After editing the script, publish it with Deploy → Manage deployments → Edit → Version: New version (the URL stays the same).
 - Colors/fonts: CSS variables at the top of `style.css`.
 
 Preview locally:
