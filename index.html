@@ -44,7 +44,8 @@
     </section>
 
     <section class="details">
-      <h2>Enter Your Details</h2>
+      <h2>Save the Date and Come Celebrate!</h2>
+      <p class="details-intro" id="details-intro">Share your details to receive an invitation.</p>
       <form id="details-form" class="details-form">
         <div class="row">
           <label>First Name
@@ -79,6 +80,27 @@
         <button type="submit" class="button">Submit</button>
         <p class="form-status" id="form-status" aria-live="polite"></p>
       </form>
+
+      <!-- Shown while the details are being sent -->
+      <div class="sending" id="sending" role="status" hidden>
+        <div class="letter-track" aria-hidden="true">
+          <div class="letter-fly">
+            <span class="speed"><i></i><i></i><i></i></span>
+            <svg class="letter" viewBox="0 0 64 44">
+              <rect x="1.5" y="1.5" width="61" height="41" rx="2" />
+              <path d="M2.5 3 L32 25 L61.5 3" />
+              <circle cx="32" cy="25" r="4.5" class="seal" />
+            </svg>
+          </div>
+        </div>
+        <p>Sending…</p>
+      </div>
+
+      <!-- Shown once the details are saved -->
+      <div class="thanks" id="thanks" tabindex="-1" hidden>
+        <p class="thanks-title">Thank you for sharing your information!</p>
+        <p>We may or may not send a physical Save the Date soon :)</p>
+      </div>
     </section>
   </main>
 
@@ -103,28 +125,43 @@
 
     const form = document.getElementById('details-form');
     const status = document.getElementById('form-status');
+    const intro = document.getElementById('details-intro');
+    const sending = document.getElementById('sending');
+    const thanks = document.getElementById('thanks');
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!FORM_ENDPOINT) {
         status.textContent = 'This form isn’t connected yet.';
         return;
       }
-      const button = form.querySelector('button');
-      button.disabled = true;
-      status.textContent = 'Sending…';
+      const body = new URLSearchParams(new FormData(form));
+
+      // Swap the form for the flying-letter animation.
+      status.textContent = '';
+      form.hidden = true;
+      intro.hidden = true;
+      sending.hidden = false;
+      sending.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Let the letter make at least one full trip, even if saving is instant.
+      const minTrip = new Promise((r) => setTimeout(r, 1600));
       try {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          body: new URLSearchParams(new FormData(form)),
-        });
-        const data = await res.json();
+        const [data] = await Promise.all([
+          fetch(FORM_ENDPOINT, { method: 'POST', body }).then((r) => r.json()),
+          minTrip,
+        ]);
         if (data.result !== 'success') throw new Error(data.error || 'failed');
         form.reset();
-        status.textContent = 'Thank you! We’ve got your details.';
+        sending.hidden = true;
+        thanks.hidden = false;
+        thanks.focus({ preventScroll: true });
       } catch (err) {
+        // Bring the form back with everything they typed still filled in.
+        sending.hidden = true;
+        intro.hidden = false;
+        form.hidden = false;
         status.textContent = 'Something went wrong. Please try again.';
-      } finally {
-        button.disabled = false;
       }
     });
   </script>
