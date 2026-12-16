@@ -21,6 +21,11 @@
   </script>
 </head>
 <body>
+  <!-- Home button: reloads the page -->
+  <a class="home" href="./" aria-label="Home" onclick="event.preventDefault(); window.scrollTo(0, 0); location.reload();">
+    <img src="images/plate.webp" alt="" width="240" height="233">
+  </a>
+
   <div class="gate">
     <form class="gate-card" id="gate-form" autocomplete="off">
       <div class="meander top" aria-hidden="true"></div>
@@ -44,7 +49,7 @@
     </section>
 
     <section class="details">
-      <h2>Save the Date and Come Celebrate!</h2>
+      <h2>Save the Date,<br> Come Celebrate!</h2>
       <p class="details-intro" id="details-intro">Share your details to receive an invitation.</p>
       <form id="details-form" class="details-form">
         <div class="row">
