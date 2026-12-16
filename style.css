@@ -100,27 +100,18 @@ input:-webkit-autofill {
   caret-color: var(--ink);
 }
 
-/* Greek key (meander) border: a repeating blue SVG tile on a white band.
-   Each tile is 44x52px (viewBox 11x13); widths are whole tiles + padding. */
+/* Greek key (meander) border: a repeating deep-blue SVG tile.
+   Each tile is 44x52px (viewBox 11x13); widths are whole tiles. */
 .meander {
   --tiles: 12;
-  --pad-x: 8px;
-  --pad-y: 6px;
-  width: calc(var(--tiles) * 44px + 2 * var(--pad-x));
+  width: calc(var(--tiles) * 44px);
   max-width: 100%;
-  height: calc(52px + 2 * var(--pad-y));
-  /* White margin as a border, so the tiles never spill into it */
-  border: solid #fff;
-  border-width: var(--pad-y) var(--pad-x);
+  height: 52px;
   margin: 0 auto;
-  background-color: #fff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13'%3E%3Cpath d='M0 .65H11M0 12.35H11M1.5 .65V9.425H9.5V3.575H4.5V6.5H6.5' fill='none' stroke='%23116cd4' stroke-width='1.3'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13'%3E%3Cpath d='M0 .8H11M0 12.2H11M1.5 .8V9.35H9.5V3.65H4.5V6.5H6.5' fill='none' stroke='%231c3f7a' stroke-width='1.6'/%3E%3C/svg%3E");
   background-size: 44px 52px;
   background-repeat: repeat-x;
-  background-origin: padding-box;
-  background-clip: padding-box;
   background-position: left center;
-  box-shadow: 0 2px 10px rgba(60, 8, 4, .25);
 }
 .gate .meander { --tiles: 7; }
 @media (max-width: 600px) {
@@ -205,4 +196,9 @@ input:-webkit-autofill {
 }
 @media (prefers-reduced-motion: reduce) {
   .home { transition: none; }
+}
+
+/* Keep the date on one line on phones */
+@media (max-width: 600px) {
+  .date { font-size: min(2rem, 6.4vw); }
 }
