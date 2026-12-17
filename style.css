@@ -167,7 +167,10 @@ input:-webkit-autofill {
 /* Thank-you message */
 .thanks { text-align: center; max-width: 520px; margin: 0 auto; padding: 16px 0; outline: none; animation: rise .6s ease-out both; }
 .thanks-title { font-family: var(--serif); font-size: 1.8rem; line-height: 1.3; margin: 0 0 12px; }
-.thanks p:last-child { color: var(--muted); margin: 0; }
+.thanks p:last-of-type { color: var(--muted); margin: 0; }
+.cal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.cal-links .button { width: 250px; padding: 12px 0; text-align: center; }
+@media (max-width: 600px) { .cal-links .button { width: 100%; max-width: 280px; } }
 @keyframes rise {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: none; }
