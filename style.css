@@ -182,20 +182,33 @@ input:-webkit-autofill {
 
 /* Home button: the plate, fixed in the top-left corner */
 .home {
-  position: fixed; top: 16px; left: 16px; z-index: 20;
-  width: 72px; display: block; line-height: 0;
+  position: fixed; top: 30px; left: 30px; z-index: 20;
+  width: 150px; display: block; line-height: 0;
   border-radius: 50%;
   filter: drop-shadow(0 3px 6px rgba(40, 5, 2, .35));
-  transition: transform .25s ease;
 }
-.home img { width: 100%; height: auto; }
-.home:hover { transform: rotate(-8deg) scale(1.06); }
+.home img { width: 100%; height: auto; transition: transform .25s ease; }
+.home:hover img { transform: rotate(-8deg) scale(1.06); }
+
+/* Hover label: shows the image's alt text under the plate */
+.home::after {
+  content: attr(data-tip);
+  position: absolute; top: calc(100% + 12px); left: 50%;
+  transform: translate(-50%, -4px);
+  white-space: nowrap;
+  font-family: var(--sans); font-size: .8rem; font-weight: 500; letter-spacing: .04em; line-height: 1.4;
+  color: var(--ink); background: rgba(60, 8, 4, .88);
+  padding: 6px 12px; border-radius: 4px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.home:hover::after, .home:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 .home:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 @media (max-width: 600px) {
   .home { width: 52px; top: 12px; left: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home { transition: none; }
+  .home img, .home::after { transition: none; }
 }
 
 /* Keep the date on one line on phones */
